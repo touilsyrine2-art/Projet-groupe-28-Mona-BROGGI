@@ -16,7 +16,7 @@ import glob
 # VARIABLES
 input_directory = 'input'
 output_directory = 'output'
-graph_directory = 'graphiques'
+images_directory = 'images'
 line_separator = ';'
 sacrifice_age = 21 # age of mice in days when sacrificed for the experiment
 
@@ -354,7 +354,7 @@ def main():
 
     # Create 'output' and 'graphiques' directories
     os.makedirs(output_directory, exist_ok=True)
-    os.makedirs(graph_directory, exist_ok=True)
+    os.makedirs(images_directory, exist_ok=True)
 
     # Search for the file in the 'input' directory
     csv_files = glob.glob(os.path.join(input_directory, '*.csv'))
@@ -389,11 +389,11 @@ def main():
         caecal_data)
 
     # Generate the graphs and put them in 'graphiques/'
-    fecal_graph(fecal_data, os.path.join(graph_directory, 'fecal_live_bacteria.png'))
-    ileum_graph(ileal_data, 'Ileal live bacteria', os.path.join(graph_directory, 'ileal_live_bacteria.png'))
-    caecum_graph(caecal_data, 'Caecal live bacteria', os.path.join(graph_directory, 'caecal_live_bacteria.png'))
+    fecal_graph(fecal_data, os.path.join(images_directory, 'fecal_live_bacteria.png'))
+    ileum_graph(ileal_data, 'Ileal live bacteria', os.path.join(images_directory, 'ileal_live_bacteria.png'))
+    caecum_graph(caecal_data, 'Caecal live bacteria', os.path.join(images_directory, 'caecal_live_bacteria.png'))
 
-    print(f"Done, new CSV file stored in '{output_directory}' and graphs saved in '{graph_directory}'.")
+    print(f"Done, new CSV file stored in '{output_directory}' and graphs saved in '{images_directory}'.")
 
 if __name__ == '__main__':
     main()
